@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Company OS pilot launcher. Usage: ./cos start | test | reset | report
+set -euo pipefail
+cd "$(dirname "$0")"
+export PYTHONWARNINGS="ignore::ResourceWarning"
+case "${1:-}" in
+  start)  python3 -m cos_app.app --if-empty && exec python3 -m cos_app.server ;;
+  test)   exec python3 -m unittest discover -s tests -v ;;
+  reset)  exec python3 -m cos_app.app ;;
+  report) exec python3 -m cos_app.report ;;
+  *) echo "usage: ./cos start | test | reset | report" >&2; exit 2 ;;
+esac
